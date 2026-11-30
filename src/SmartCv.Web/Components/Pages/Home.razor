@@ -69,6 +69,7 @@ else
         {
             @if (data.IsEmpty) { <div class="filter-empty" role="status"><div><strong>Không có hồ sơ trong khoảng đã chọn</strong><p>Thử khoảng ngày khác. Số vị trí và lượt đang chấm vẫn phản ánh trạng thái hiện tại.</p></div><button type="button" class="btn sc-btn-secondary" @onclick="ClearAsync">Xóa bộ lọc</button></div> }
             @* SCApp v2: biểu đồ chính đặt trước các biểu đồ phụ (phễu, lý do loại, thời gian, lượt chấm). *@
+            <div class="analytics-grid">
             <div class="dashboard-panel trend-panel"><TrendChart Data="workspace.ShownTrend" Loading="workspace.TrendLoading" Error="@workspace.TrendError" OnRetry="RefreshAsync" />@if (workspace.Filter!.From is null) { <p class="trend-scope">Khi chọn "Tất cả" thời gian, biểu đồ hiển thị 30 ngày gần nhất; các số liệu khác tính trên toàn bộ thời gian.</p> }</div>
             <div class="panel-grid">
                 <div class="dashboard-panel"><StageFunnel Steps="data.Funnel" Total="data.TotalApplications" Rejected="data.RejectedCount" OnHold="data.OnHoldCount" /></div>
@@ -89,6 +90,7 @@ else
                         }</ol>
                     }
                 </section>
+            </div>
             </div>
         }
     }

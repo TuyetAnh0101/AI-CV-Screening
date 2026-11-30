@@ -139,10 +139,7 @@
 
 @media (prefers-reduced-motion: reduce) { .users-skeleton span { animation: none; } .users-table-wrap { transition: none; } }
 
-/* ---------- Màn hình vừa ---------- */
-@media (max-width: 1100px) {
-    .users-table th:nth-child(5), .users-table td.cell-login { display: none; }   /* ẩn cột "Đăng nhập gần nhất" trước tiên */
-}
+/* Màn hình vừa: không ẩn cột nào, bảng cuộn ngang trong .users-table-wrap (menu "⋯" do row-menus.js đưa ra ngoài). */
 
 /* ---------- Màn hình hẹp: thanh lọc xếp dòng ---------- */
 @media (max-width: 767.98px) {

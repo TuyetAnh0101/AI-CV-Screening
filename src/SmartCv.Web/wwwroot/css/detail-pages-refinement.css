@@ -55,7 +55,7 @@
 .dpr-disclosure-hint { margin-left:auto; color:var(--dpr-muted); font-size:11px; font-weight:550; white-space:nowrap; }
 
 /* ─── Candidate detail: compact identity hero, vivid CV cards ─── */
-.detail-page.dpr-candidate-page { gap:13px; max-width:1480px; margin-inline:auto; }
+.detail-page.dpr-candidate-page { gap:13px; }
 .dpr-candidate-page .crumbs a { min-height:30px; color:var(--dpr-teal); }
 .dpr-candidate-page .dpr-profile-head {
   position:relative; display:grid; grid-template-columns:52px minmax(240px, 1fr) auto;
@@ -173,7 +173,7 @@
 .job-edit-page .save-bar { border-color:#cde6dd; border-top:3px solid var(--dpr-teal); padding:14px 18px; }
 
 /* ─── Jobs list: first three active stage counts, all six on demand ─── */
-.jobs-page.dpr-jobs-page { gap:14px; max-width:1480px; margin-inline:auto; }
+.jobs-page.dpr-jobs-page { gap:14px; }
 .dpr-jobs-page .page-heading { align-items:center; }
 .dpr-jobs-page h1 { color:var(--dpr-dark); }
 .dpr-jobs-page .page-heading .eyebrow { color:var(--dpr-teal); font-weight:700; }
@@ -203,6 +203,7 @@
 .dpr-jobs-page .dpr-inline-list { font-size:11px; line-height:1.5; color:#3a6560; }
 .dpr-jobs-page .application-total { margin-bottom:6px; font-weight:700; color:#335e56; }
 .dpr-jobs-page .stages { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+@media (min-width:1500px) { .dpr-jobs-page .stages { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .dpr-jobs-page .dpr-stage-featured .stage-link { border-color:#c6e3d9; background:#f7fcfa; }
 .dpr-jobs-page .stage-link b { color:var(--dpr-teal-deep); }
 .dpr-jobs-page .dpr-stage-empty { color:var(--dpr-muted); font-size:11px; }
@@ -222,7 +223,7 @@
 .dpr-jobs-page .panel-footer { padding:12px 20px; background:#fbfefd; }
 
 /* ─── Evaluation: intentional score focus, compressed privacy and metadata ─── */
-.evaluation-detail.dpr-evaluation-page { max-width:1480px; }
+/* Chiều rộng trang chi tiết: xem app.css ("Chiều rộng theo loại trang"). */
 .dpr-evaluation-page .detail-toolbar { margin-bottom:12px; gap:8px; }
 .dpr-evaluation-page .breadcrumb { font-size:12px; }
 .dpr-evaluation-page .dpr-eval-hero {

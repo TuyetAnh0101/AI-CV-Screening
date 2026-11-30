@@ -5,7 +5,7 @@
 @implements IDisposable
 
 <PageTitle>Trung tâm vận hành · SCApp</PageTitle>
-<div class="op-shell">
+<div class="op-shell op-dashboard">
     <header class="op-header">
         <div>
             <div class="op-eyebrow"><span class="op-dot"></span> TRUNG TÂM QUẢN TRỊ · SCAPP</div>
@@ -31,64 +31,67 @@
     else if (overview is { } x)
     {
         <div class="op-meta"><span>Phạm vi: tất cả workspace · dữ liệu tổng hợp</span><span>Đồng bộ lúc @VnTime(x.CapturedAtUtc)</span></div>
-        <section class="op-kpis" aria-label="Chỉ số toàn hệ thống">
+        @* Thứ tự theo nhóm: người dùng & không gian → dữ liệu tuyển dụng → AI & an toàn. Màu theo nghĩa cố định. *@
+        <section class="op-kpis op-kpis-overview" aria-label="Chỉ số toàn hệ thống">
             <div class="op-kpi op-azure"><div class="op-kpi-label">Tài khoản <span>◉</span></div><strong>@Fmt(x.TotalAccounts)</strong><p>@Fmt(x.ActiveAccounts) hoạt động · @Fmt(x.TotalAccounts - x.ActiveAccounts) bị khóa</p></div>
             <div class="op-kpi op-violet"><div class="op-kpi-label">Workspace <span>⬡</span></div><strong>@Fmt(x.TotalWorkspaces)</strong><p>@Fmt(x.ActiveWorkspaces) hoạt động · @Fmt(x.InactiveWorkspaces) bị khóa · @Fmt(x.PersonalWorkspaces) cá nhân</p></div>
-            <div class="op-kpi op-amber"><div class="op-kpi-label">CV còn lưu <span>▤</span></div><strong>@Fmt(x.StoredCvs)</strong><p>Số lượng tổng hợp; không mở nội dung</p></div>
-            <div class="op-kpi op-coral"><div class="op-kpi-label">Quota AI hôm nay <span>✧</span></div><strong>@Fmt(x.AiReservedUnitsToday)</strong><p>Đơn vị giữ chỗ · @Fmt(x.QuotaConfiguredWorkspaces) workspace có hạn mức</p></div>
+            <div class="op-kpi op-teal"><div class="op-kpi-label">CV còn lưu <span>▤</span></div><strong>@Fmt(x.StoredCvs)</strong><p>Số lượng tổng hợp; không mở nội dung</p></div>
             <div class="op-kpi op-teal"><div class="op-kpi-label">Vị trí tuyển <span>▣</span></div><strong>@Fmt(x.ActiveJobs)</strong><p>@Fmt(x.TotalJobs) vị trí trong cơ sở dữ liệu</p></div>
-            <div class="op-kpi op-rose"><div class="op-kpi-label">Sự kiện bị từ chối/lỗi <span>⚑</span></div><strong>@Fmt(x.RejectedAuditEvents24h)</strong><p>Audit · 24 giờ gần nhất</p></div>
+            <div class="op-kpi op-amber"><div class="op-kpi-label">Quota AI hôm nay <span>✧</span></div><strong>@Fmt(x.AiReservedUnitsToday)</strong><p>Đơn vị giữ chỗ · @Fmt(x.QuotaConfiguredWorkspaces) workspace có hạn mức</p></div>
+            <div class="op-kpi op-rose @(x.RejectedAuditEvents24h > 0 ? "op-attention" : null)"><div class="op-kpi-label">Sự kiện bị từ chối/lỗi <span>⚑</span></div><strong>@Fmt(x.RejectedAuditEvents24h)</strong><p>Audit · 24 giờ gần nhất</p></div>
         </section>
-        <section class="op-columns">
-            <div class="op-card">
+        <div class="op-dash-grid">
+            <section class="op-card">
                 <div class="op-card-top"><h2>Hàng đợi xử lý</h2><span class="op-mini-tag">AI · VẬN HÀNH</span></div>
                 <div class="op-duo">
                     <div><strong>@Fmt(x.PendingRuns)</strong><span>Queued / Running</span></div>
-                    <div><strong>@Fmt(x.FailedRuns24h)</strong><span>Lượt thất bại trong 24h</span></div>
+                    <div class="@(x.FailedRuns24h > 0 ? "op-attention" : null)"><strong>@Fmt(x.FailedRuns24h)</strong><span>Lượt thất bại trong 24h</span></div>
                 </div>
                 <p>Số liệu tổng hợp từ <code>EvaluationRuns</code>; không hiển thị điểm, CV hay danh tính ứng viên.</p>
                 <a class="op-link" href="/admin/ai-usage">Giám sát sử dụng AI →</a>
-            </div>
-            <div class="op-card op-feature">
+            </section>
+            <section class="op-card op-feature">
+                <div class="op-card-top"><h2>AI · Tổng hợp lịch sử đánh giá</h2><span class="op-mini-tag">TOÀN BỘ LỊCH SỬ</span></div>
+                @if (history is { } h)
+                {
+                    <div class="op-ai-dashboard-mini">
+                        <div><strong>@Fmt(h.TotalRuns)</strong><span>Lượt chấm đã lưu</span></div>
+                        <div><strong>@Fmt(h.TotalEvaluations)</strong><span>Bản ghi đánh giá</span></div>
+                        <div><strong>@Fmt(h.CombinedEvaluations)</strong><span>Combined</span></div>
+                        <div><strong>@Fmt(h.KeywordOnlyEvaluations)</strong><span>KeywordOnly</span></div>
+                        <div><strong>@Fmt(h.FailedEvaluations)</strong><span>Evaluation lỗi</span></div>
+                    </div>
+                    <p>Dữ liệu từ <code>EvaluationRuns</code> và <code>Evaluations</code>. Các con số không phải lượt gọi hoặc token Gemini.</p>
+                }
+                else if (historyError is not null)
+                {
+                    <p role="status">Lịch sử AI chưa tải được: @historyError</p>
+                }
+                else { <p>Đang tải lịch sử AI…</p> }
+                <a class="op-link" href="/admin/ai-usage">Xem insight theo model và thời gian →</a>
+            </section>
+        </div>
+        <div class="op-dash-grid op-dash-grid-end">
+            <section class="op-card">
+                <div class="op-card-top"><h2>Thao tác quản trị</h2><span class="op-mini-tag">CHUYÊN BIỆT THEO NHIỆM VỤ</span></div>
+                <div class="op-shortcuts">
+                    <a href="/admin/reports"><span class="op-shortcut-icon op-violet">▤</span><strong>Báo cáo vận hành</strong><small>Xem phạm vi & tính năng đã hỗ trợ</small></a>
+                    <a href="/admin/backups"><span class="op-shortcut-icon op-teal">◇</span><strong>Sao lưu hệ thống</strong><small>Cảnh báo, bằng chứng và hướng dẫn phục hồi</small></a>
+                    <a href="/admin/system-health"><span class="op-shortcut-icon op-teal">◉</span><strong>Sức khỏe hệ thống</strong><small>SQL, OCR, Email, API</small></a>
+                    <a href="/users"><span class="op-shortcut-icon op-azure">♙</span><strong>Tài khoản</strong><small>Vai trò, khóa/mở khóa</small></a>
+                    <a href="/admin/workspaces"><span class="op-shortcut-icon op-violet">⬡</span><strong>Workspace & quota</strong><small>Hạn mức, tình trạng</small></a>
+                    <a href="/admin/ai-usage"><span class="op-shortcut-icon op-coral">✧</span><strong>AI Usage</strong><small>Xu hướng, giới hạn</small></a>
+                    <a href="/admin/integrations"><span class="op-shortcut-icon op-amber">⚙</span><strong>Tích hợp</strong><small>Gemini, Google Sign-In</small></a>
+                    <a href="/admin/activity-logs"><span class="op-shortcut-icon op-teal">☷</span><strong>Audit Log</strong><small>Hoạt động và truy vết</small></a>
+                </div>
+            </section>
+            <section class="op-card op-feature">
                 <div class="op-card-top"><h2>Quyền và phạm vi dữ liệu</h2><span class="op-mini-tag">AN TOÀN</span></div>
                 <p><strong>Admin:</strong> giám sát và quản lý hệ thống. <strong>HR:</strong> xử lý nghiệp vụ tuyển dụng. <strong>Personal Owner:</strong> dữ liệu workspace của mình.</p>
                 <p>Thống kê toàn hệ thống chỉ trả về số lượng; các API Job/CV/Results vẫn giữ ranh giới workspace.</p>
                 <a class="op-link" href="/permissions">Xem ma trận quyền →</a>
-            </div>
-        </section>
-        <section class="op-card op-feature">
-            <div class="op-card-top"><h2>AI · Tổng hợp lịch sử đánh giá</h2><span class="op-mini-tag">TOÀN BỘ LỊCH SỬ</span></div>
-            @if (history is { } h)
-            {
-                <div class="op-ai-dashboard-mini">
-                    <div><strong>@Fmt(h.TotalRuns)</strong><span>Lượt chấm đã lưu</span></div>
-                    <div><strong>@Fmt(h.TotalEvaluations)</strong><span>Bản ghi đánh giá</span></div>
-                    <div><strong>@Fmt(h.CombinedEvaluations)</strong><span>Combined</span></div>
-                    <div><strong>@Fmt(h.KeywordOnlyEvaluations)</strong><span>KeywordOnly</span></div>
-                    <div><strong>@Fmt(h.FailedEvaluations)</strong><span>Evaluation lỗi</span></div>
-                </div>
-                <p>Dữ liệu từ <code>EvaluationRuns</code> và <code>Evaluations</code>. Các con số không phải lượt gọi hoặc token Gemini.</p>
-            }
-            else if (historyError is not null)
-            {
-                <p role="status">Lịch sử AI chưa tải được: @historyError</p>
-            }
-            else { <p>Đang tải lịch sử AI…</p> }
-            <a class="op-link" href="/admin/ai-usage">Xem insight theo model và thời gian →</a>
-        </section>
-        <section class="op-card">
-            <div class="op-card-top"><h2>Thao tác quản trị</h2><span class="op-mini-tag">CHUYÊN BIỆT THEO NHIỆM VỤ</span></div>
-            <div class="op-shortcuts">
-                <a href="/admin/reports"><span class="op-shortcut-icon op-violet">▤</span><strong>Báo cáo vận hành</strong><small>Xem phạm vi & tính năng đã hỗ trợ</small></a>
-                <a href="/admin/backups"><span class="op-shortcut-icon op-teal">◇</span><strong>Sao lưu hệ thống</strong><small>Cảnh báo, bằng chứng và hướng dẫn phục hồi</small></a>
-                <a href="/admin/system-health"><span class="op-shortcut-icon op-teal">◉</span><strong>Sức khỏe hệ thống</strong><small>SQL, OCR, Email, API</small></a>
-                <a href="/users"><span class="op-shortcut-icon op-azure">♙</span><strong>Tài khoản</strong><small>Vai trò, khóa/mở khóa</small></a>
-                <a href="/admin/workspaces"><span class="op-shortcut-icon op-violet">⬡</span><strong>Workspace & quota</strong><small>Hạn mức, tình trạng</small></a>
-                <a href="/admin/ai-usage"><span class="op-shortcut-icon op-coral">✧</span><strong>AI Usage</strong><small>Xu hướng, giới hạn</small></a>
-                <a href="/admin/integrations"><span class="op-shortcut-icon op-amber">⚙</span><strong>Tích hợp</strong><small>Gemini, Google Sign-In</small></a>
-                <a href="/admin/activity-logs"><span class="op-shortcut-icon op-teal">☷</span><strong>Audit Log</strong><small>Hoạt động và truy vết</small></a>
-            </div>
-        </section>
+            </section>
+        </div>
         <p class="op-footnote">Đây là Dashboard quản trị độc lập. Không gọi <code>/api/dashboard/summary</code> hoặc <code>/api/runs</code> của HR nên không tạo lỗi 403 sai ngữ cảnh.</p>
     }
 </div>
