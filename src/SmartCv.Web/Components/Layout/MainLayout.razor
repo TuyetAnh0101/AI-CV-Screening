@@ -7,7 +7,10 @@
     <Shell>
         <div class="app-shell">
             <aside class="sidebar">
-                <NavMenu />
+                @* Lớp nền (aside) cao bằng cả trang; lớp dính bên trong giữ menu theo màn hình. Xem MainLayout.razor.css. *@
+                <div class="sidebar-sticky">
+                    <NavMenu />
+                </div>
             </aside>
 
             <div class="main-area">

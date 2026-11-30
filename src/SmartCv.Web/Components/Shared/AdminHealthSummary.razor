@@ -8,9 +8,9 @@
     {
         <div class="ops-health-summary">
             @foreach (var check in h.Checks)
-            { <div><strong>@(check.Ok ? "✓" : "!") @Name(check.Name)</strong><p>@check.Message</p></div> }
+            { <div class="@(check.Ok ? "is-ok" : "is-warn")"><strong>@(check.Ok ? "✓" : "!") @Name(check.Name)</strong><p>@check.Message</p></div> }
         </div>
-        <p>Readiness lúc @BackupText.Time(DateTime.SpecifyKind(h.Time, DateTimeKind.Utc)). Email/OCR chỉ xác minh cấu hình và tài nguyên; cần kiểm thử gửi email/xử lý OCR riêng.</p>
+        <p class="ops-health-note">Readiness lúc @BackupText.Time(DateTime.SpecifyKind(h.Time, DateTimeKind.Utc)). Email/OCR chỉ xác minh cấu hình và tài nguyên; cần kiểm thử gửi email/xử lý OCR riêng.</p>
     }
     else { <p role="status">@(loading ? "Đang kiểm tra trạng thái API…" : "Chưa xác minh được trạng thái API và các phụ thuộc.")</p> }
     <a class="op-link" href="/admin/integrations">Kiểm tra Gemini và xem lịch sử lỗi tích hợp →</a>

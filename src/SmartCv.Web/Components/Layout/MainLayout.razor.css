@@ -7,15 +7,24 @@
     min-height: 100vh;
 }
 
+/* Menu trái gồm hai lớp:
+   .sidebar         nền của cả cột, cao bằng khung trang (flex kéo giãn), nên trang dài bao nhiêu cũng không lộ khoảng trắng.
+   .sidebar-sticky  phần menu, dính theo màn hình khi cuộn và tự cuộn khi menu cao hơn màn hình.
+   Màu nền cột trùng màu cuối của --sc-grad-sidebar để chỗ nối không nhìn thấy. */
 .sidebar {
     width: var(--sc-sidebar-w);
     flex-shrink: 0;
-    background: var(--sc-grad-sidebar);
-    color: #fff;
+    background: var(--sc-sidebar-base);
+}
+
+.sidebar-sticky {
     position: sticky;
     top: 0;
     height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
+    background: var(--sc-grad-sidebar);
+    color: #fff;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, .18) transparent;
 }
@@ -59,20 +68,25 @@
     text-overflow: ellipsis;
 }
 
+/* Khung nội dung dùng hết bề ngang còn lại, tối đa --sc-width-wide rồi căn giữa (trước đây khóa 1180px và dồn trái,
+   bỏ trống gần 1/3 màn Full HD). Trang cần hẹp hơn khai báo ở app.css, mục "Chiều rộng theo loại trang". */
 .content {
-    padding: 24px var(--sc-shell-gutter) 32px;
-    max-width: 1180px;
+    box-sizing: border-box;
     width: 100%;
+    max-width: calc(var(--sc-width-wide) + 2 * var(--sc-shell-gutter));
+    margin-inline: auto;
+    padding: 20px var(--sc-shell-gutter) 32px;
+    min-width: 0;
 }
 
-@media (max-width: 991.98px) {
-    .sidebar { width: 240px; }
-    .topbar, .content { padding-left: 24px; padding-right: 24px; }
+@media (max-width: 1099.98px) {
+    .sidebar { width: 224px; }
 }
 
 @media (max-width: 767.98px) {
     .app-shell { flex-direction: column; }
-    .sidebar { width: 100%; height: auto; position: static; overflow: visible; }
+    .sidebar { width: 100%; }
+    .sidebar-sticky { position: static; height: auto; overflow: visible; }
     .topbar { padding: 8px 16px; height: auto; min-height: 64px; }
     .topbar-title { font-size: 13px; line-height: 18px; white-space: normal; }
     .content { padding: 16px; }

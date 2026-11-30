@@ -1,1 +1,12 @@
-.ops-health-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.ops-health-summary strong{font-size:.84rem;color:#12645e}.ops-health-summary p{font-size:.78rem;margin:6px 0;overflow-wrap:anywhere}@media(max-width:1000px){.ops-health-summary{grid-template-columns:1fr 1fr}}@media(max-width:550px){.ops-health-summary{grid-template-columns:1fr}}
+/* Mỗi phụ thuộc là một ô trạng thái: màu theo kết quả thật (đạt = xanh lá, cần kiểm tra = hổ phách), luôn kèm ký hiệu và chữ. */
+.ops-health-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ops-health-summary>div{min-width:0;padding:10px 12px;border:1px solid var(--sc-line-200);border-left:4px solid var(--sc-line-300);border-radius:10px;background:var(--sc-surface-0)}
+.ops-health-summary>.is-ok{border-color:var(--sc-success-line);border-left-color:var(--sc-success)}
+.ops-health-summary>.is-ok strong{color:var(--sc-success)}
+.ops-health-summary>.is-warn{border-color:var(--sc-warning-line);border-left-color:#c58a1f;background:var(--sc-warning-bg)}
+.ops-health-summary>.is-warn strong{color:var(--sc-warning)}
+.ops-health-summary strong{font-size:.86rem}
+.ops-health-summary p{font-size:.78rem;line-height:1.5;margin:4px 0 0;overflow-wrap:anywhere}
+.ops-health-note{margin:10px 0 4px}
+@media(max-width:1000px){.ops-health-summary{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.ops-health-summary{grid-template-columns:1fr}}

@@ -100,7 +100,8 @@ h1:focus {
     --sc-grad-brand-hover: linear-gradient(135deg, #0a2a32 0%, #123f48 60%, #164c56 100%);
     --sc-grad-mint: linear-gradient(90deg, #28bfa8, #54b9d2);                              /* thanh tiến độ, tỷ lệ */
     --sc-grad-ai: linear-gradient(135deg, #28bfa8 0%, #54b9d2 100%);                       /* AI Glow: chỉ cho thứ do Gemini tạo */
-    --sc-grad-sidebar: radial-gradient(130% 55% at 0% 0%, rgba(40, 191, 168, .16), transparent 62%), linear-gradient(180deg, #0e3640 0%, #0a2a32 100%);
+    --sc-sidebar-base: #0a2a32;   /* màu cuối gradient menu, cũng là nền cột menu phía dưới màn hình đầu */
+    --sc-grad-sidebar: radial-gradient(130% 55% at 0% 0%, rgba(40, 191, 168, .16), transparent 62%), linear-gradient(180deg, #0e3640 0%, var(--sc-sidebar-base) 100%);
     --sc-grad-page: linear-gradient(180deg, #e9f3f1 0, #f5f7f5 300px);                     /* nền vùng nội dung: pha teal ở trên */
     --sc-grad-head: linear-gradient(110deg, #ffffff 40%, #eef8f6 100%);                    /* thẻ đầu trang / thẻ nổi bật */
 
@@ -126,10 +127,23 @@ h1:focus {
     --sc-disabled-bg: #e8eeed; --sc-disabled-fg: #8a9ca2; --sc-disabled-line: #dce6e4;
 
     /* --- Khung ứng dụng --- */
-    --sc-sidebar-w: 256px;
-    --sc-shell-header-h: 72px;
-    --sc-shell-gutter: 32px;
+    --sc-sidebar-w: 248px;
+    --sc-shell-header-h: 64px;
+    --sc-shell-gutter: clamp(16px, 1.9vw, 32px);
     --sc-sidebar-accent: #5fdcc8;   /* vạch và icon mục đang mở trên nền tối */
+
+    /* --- Chiều rộng theo loại trang (khung nội dung tự căn giữa, xem MainLayout.razor.css) ---
+       wide: dashboard, bảng dữ liệu, báo cáo · detail: trang chi tiết hai cột · form: nhập liệu */
+    --sc-width-wide: 1760px;
+    --sc-width-detail: 1440px;
+    --sc-width-form: 1200px;
+
+    /* --- Màu nhấn có nghĩa cố định (teal vẫn là màu chủ đạo): xanh dương = thống kê, tím = AI/workspace,
+       hổ phách = hạn mức/cần chú ý, san hô = việc đang chờ xử lý --- */
+    --sc-accent-blue: #2f7fb8;   --sc-accent-blue-bg: #e8f3fb;
+    --sc-accent-violet: #6f58b8; --sc-accent-violet-bg: #f0ecfb;
+    --sc-accent-amber: #a86f12;  --sc-accent-amber-bg: #fff3dc;
+    --sc-accent-coral: #c2553f;  --sc-accent-coral-bg: #fdece7;
 
     /* --- Tên cũ trỏ sang token mới --- */
     --brand: var(--sc-brand-700);
@@ -202,6 +216,11 @@ body {
 .btn.sc-btn-secondary:hover:not(:disabled) { background: var(--sc-brand-50); border-color: #a9c7c3; color: var(--sc-brand-800); }
 .btn.sc-btn-secondary:active:not(:disabled) { background: var(--sc-brand-100); }
 
+/* Nút phụ trong hàng bảng/thẻ (xem file, tải về, xóa lọc): viền mảnh để nhận ra là nút, không nổi hơn nút chính. */
+.btn.sc-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--sc-line-300); border-radius: var(--sc-radius-sm); background: var(--sc-surface-0); color: var(--sc-brand-700); font-weight: 600; }
+.btn.sc-btn-ghost:hover:not(:disabled) { background: var(--sc-brand-50); color: var(--sc-brand-800); }
+.btn.sc-btn-ghost:disabled { border-color: var(--sc-disabled-line); background: var(--sc-disabled-bg); color: var(--sc-disabled-fg); opacity: 1; cursor: not-allowed; }
+
 .btn.sc-btn-tertiary { background: transparent; color: var(--sc-brand-700); padding-inline: 12px; }
 .btn.sc-btn-tertiary:hover:not(:disabled) { background: var(--sc-brand-50); color: var(--sc-brand-800); }
 
@@ -272,6 +291,12 @@ body {
 .sc-input[aria-invalid="true"]:focus, .c-input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(180, 35, 24, .16); }
 .sc-help { margin: 0; font-size: var(--sc-text-label); line-height: 1.6; color: var(--sc-ink-500); }
 .sc-field-error { min-height: 18px; margin: 0; font-size: var(--sc-text-label); line-height: 18px; color: var(--sc-danger); }
+
+/* ---------- Chiều rộng theo loại trang ----------
+   Khung nội dung (main.content) đã rộng tối đa --sc-width-wide và tự căn giữa. Trang cần hẹp hơn để dễ đọc thì gắn
+   lớp gốc của mình vào nhóm tương ứng ở đây; không đặt max-width bằng số trong CSS của từng trang. */
+.content > :is(.detail-page, .evaluation-detail) { width: 100%; max-width: var(--sc-width-detail); margin-inline: auto; }
+.content > :is(.job-edit-page, .b55-page, .rx-page, .page-banner, .page-tabs, .page-card) { width: 100%; max-width: var(--sc-width-form); margin-inline: auto; }
 
 /* ---------- Tiêu đề trang (PageHeader) ---------- */
 .page-header {

@@ -140,75 +140,28 @@
 .users-page .users-foot { background: var(--ap-soft); border-top-color: var(--ap-border); }
 .users-page .users-count strong { color: var(--ap-deep); }
 
-/* At ordinary desktop widths, show 9 fields as two-column account cards.
-   Nothing is hidden: source, verified, workspace, password, login and actions remain visible.
-   This removes the horizontal scrollbar shown in the screenshot. */
-@media (max-width: 1850px) {
-  .users-page .users-panel { overflow: visible; }
-  .users-page .users-table-wrap { overflow: visible; }
-  .users-page .users-table,
-  .users-page .users-table tbody { display: block; width:100%; min-width:0; }
-  .users-page .users-table thead { display: none; }
-  .users-page .users-table tbody {
-    display:grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px; padding: 14px; background: var(--ap-soft);
-  }
-  .users-page .users-table tbody tr {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px 15px; position: relative; min-width:0;
-    padding: 17px; border: 1px solid var(--ap-border);
-    border-radius: 14px; background: #fff;
-    box-shadow: 0 4px 13px rgba(17,71,71,.045);
-    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-  }
-  .users-page .users-table tbody tr:hover {
-    border-color: #9fd5ca; box-shadow: 0 9px 25px rgba(17,71,71,.09);
-    transform: translateY(-1px);
-  }
-  .users-page .users-table tbody tr.is-locked { background: #f9faf9; }
-  .users-page .users-table td {
-    display: block; position: static; min-width: 0; width: auto !important;
-    padding: 0 !important; margin: 0; border: 0 !important;
-    font-size: 12.5px; line-height: 1.45; text-align: left;
-    overflow-wrap: anywhere;
-  }
-  .users-page .users-table td[data-label]::before {
-    content: attr(data-label); display: block; margin: 0 0 3px;
-    color: #6c8582; font-size: 11px; font-weight: 630;
-  }
-  .users-page .users-table td.cell-user {
-    display:block; grid-column:1 / -1; min-width:0;
-    padding: 0 0 12px !important;
-    border-bottom: 1px solid #e3eee9 !important;
-  }
-  .users-page .users-table .user-cell { max-width:100%; gap:12px; }
-  .users-page .users-table .avatar { width:42px; height:42px; font-size:13px; flex:0 0 42px; }
-  .users-page .users-table .name-text { font-size:14px; }
-  .users-page .users-table .email { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-  .users-page .users-table td.cell-login { display:block; white-space:normal; }
-  .users-page .users-table td.cell-actions {
-    position:static; grid-column:1 / -1;
-    display:flex; justify-content:flex-end;
-    border-top:1px solid #e3eee9 !important;
-    padding:10px 0 0 !important; min-height:38px;
-  }
-  .users-page .users-table td.cell-actions .row-actions { justify-content:flex-end; }
-  .users-page .users-table .role-badge,
-  .users-page .users-table .b56-source { display: inline-flex; max-width:100%; width:fit-content; font-weight:680; }
-  .users-page .users-table .b56-page-empty { grid-column:1/-1; padding:20px !important; }
+/* Bảng tài khoản giữ dạng bảng trên desktop (trước đây bị đổi thành thẻ ở mọi màn < 1850px, trang dài gần 4000px).
+   Đủ 9 cột, không ẩn cột nào: thu gọn đệm ô, chữ được xuống dòng; hẹp hơn nữa thì bảng cuộn trong khung riêng.
+   Dưới 992px dùng bố cục thẻ có sẵn trong Users.razor.css. */
+@media (min-width: 992px) {
+  .users-page .users-table th { padding: 10px 10px; white-space: normal; line-height: 1.35; vertical-align: bottom; }
+  .users-page .users-table td { padding: 10px 10px; }
+  .users-page .users-table th:first-child, .users-page .users-table td:first-child { padding-left: 16px; }
+  .users-page .users-table .cell-user { min-width: 200px; }
+  .users-page .users-table .user-cell { max-width: 300px; }
+  .users-page .users-table .cell-login { white-space: normal; min-width: 92px; }
 }
-@media (max-width: 1250px) {
-  .users-page .users-table tbody { grid-template-columns: minmax(0, 1fr); }
-  .users-page .users-table tbody tr { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .users-page .users-table td.cell-user,
-  .users-page .users-table td.cell-actions { grid-column:1/-1; }
+@media (min-width: 992px) and (max-width: 1500px) {
+  .users-page .users-table { font-size: 12.5px; }
+  .users-page .users-table .user-cell { max-width: 250px; gap: 9px; }
+  .users-page .users-table .name-text, .users-page .users-table .email { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+  .users-page .users-table .status { white-space: normal; }
+  .users-page .users-table .avatar { width: 30px; height: 30px; }
+  .users-page .users-table .cell-user { min-width: 220px; }
+  .users-page .users-table th, .users-page .users-table td { padding-left: 7px; padding-right: 7px; }
 }
 @media (max-width: 680px) {
   .users-page .users-head { padding-left:12px; }
-  .users-page .users-table tbody { padding:10px; gap:10px; }
-  .users-page .users-table tbody tr { grid-template-columns: repeat(2,minmax(0,1fr)); padding:13px; }
-  .users-page .users-table td.cell-user,
-  .users-page .users-table td.cell-actions { grid-column:1/-1; }
   .users-page .users-toolbar { padding:12px; }
   .users-page .users-foot { padding:12px; }
 }
@@ -291,8 +244,6 @@
 /* Motion is decorative only; respect reduced-motion preference. */
 @media (prefers-reduced-motion:reduce) {
   .sets-page .set-studio .set-card,
-  .users-page .users-table tbody tr,
   .sets-page .set-studio .head-actions .anonymous-control input[type="checkbox"]::before { transition:none; }
-  .sets-page .set-studio .set-card:hover:not(:disabled),
-  .users-page .users-table tbody tr:hover { transform:none; }
+  .sets-page .set-studio .set-card:hover:not(:disabled) { transform:none; }
 }

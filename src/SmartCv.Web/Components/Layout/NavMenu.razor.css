@@ -1,4 +1,4 @@
-/* Menu trái v2 (Figma "SC v2", Teal Lab). Nền do .sidebar (MainLayout.razor.css) tô bằng --sc-grad-sidebar.
+/* Menu trái v2 (Figma "SC v2", Teal Lab). Nền do .sidebar và .sidebar-sticky (MainLayout.razor.css) tô.
    Thứ bậc: tên ứng dụng > mục menu > nhãn nhóm (nhãn nhóm chỉ là chú thích nhỏ, không nặng hơn mục menu).
    Mép trái thẳng một hàng: khối logo và icon menu cùng cách mép 24px. */
 
@@ -64,12 +64,14 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 8px 12px 24px;
+    padding: 4px 10px 20px;
 }
 
-/* Nhãn nhóm (Label 11): chữ nhỏ in hoa, trắng 50% */
+/* Nhãn nhóm (Label 11): chữ nhỏ in hoa, trắng 62%; nhóm sau cách nhóm trước bằng một đường kẻ mảnh */
 .nav-group {
-    padding: 16px 12px 6px;
+    margin-top: 6px;
+    padding: 10px 12px 4px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
     font-size: 11px;
     line-height: 16px;
     font-weight: 600;
@@ -77,32 +79,32 @@
     text-transform: uppercase;
     color: rgba(255, 255, 255, .62);
 }
-.nav-group:first-child { padding-top: 12px; }
+.nav-group:first-child { margin-top: 0; padding-top: 8px; border-top: 0; }
 
-/* Mục menu: 14px, cao 44px, trắng 78%; không viền, không khối màu khi chưa chọn */
+/* Mục menu: 13.5px, cao 38px (đủ chỗ cho cả menu trên màn 768px cao), trắng 80% */
 .nav-list ::deep a.nav-item {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    color: rgba(255, 255, 255, .78);
-    font-size: 14px;
-    line-height: 20px;
+    gap: 11px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    color: rgba(255, 255, 255, .8);
+    font-size: 13.5px;
+    line-height: 19px;
     font-weight: 500;
     text-decoration: none;
     transition: background-color .15s ease, color .15s ease;
 }
 
-.nav-list ::deep a.nav-item:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.nav-list ::deep a.nav-item:hover { background: rgba(255, 255, 255, .07); color: #fff; }
 
 .nav-list ::deep a.nav-item:focus-visible { outline: 2px solid var(--sc-sidebar-accent); outline-offset: -2px; }
 
-/* Mục đang mở: nền trắng 10%, chữ trắng đậm, vạch sáng 3px bên trái (điểm nhấn duy nhất của menu) */
+/* Mục đang mở: nền pha mint, chữ trắng đậm, vạch sáng 3px bên trái */
 .nav-list ::deep a.nav-item.active {
-    background: rgba(255, 255, 255, .1);
+    background: linear-gradient(90deg, rgba(95, 220, 200, .22), rgba(95, 220, 200, .08));
     color: #fff;
     font-weight: 600;
 }
@@ -118,11 +120,16 @@
     background: var(--sc-sidebar-accent);
 }
 
+/* Icon vẽ bằng nét: nhiều path là đường hở, tô đặc sẽ thành ô vuông không phân biệt được. */
 .nav-list ::deep .nav-icon {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    fill: currentColor;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     opacity: .9;
 }
 .nav-list ::deep a.nav-item.active .nav-icon { color: var(--sc-sidebar-accent); opacity: 1; }
@@ -141,6 +148,7 @@
     .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; }
     .nav-list { padding: 4px 12px 12px; }
     .nav-list.collapsed { display: none; }
+    .nav-list ::deep a.nav-item { min-height: 44px; }   /* vùng chạm trên điện thoại */
 
     .nav-account {
         display: flex;
